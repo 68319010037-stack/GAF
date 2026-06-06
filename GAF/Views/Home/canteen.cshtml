@@ -1,0 +1,435 @@
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="th" style="">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GAF Prompt Service System - Cafeteria</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&amp;family=Noto+Sans+Thai:wght@300;400;600;700&amp;display=swap"
+    rel="stylesheet" />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+    <style>
+        body {
+        font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+        }
+
+        .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-dot {
+        position: relative;
+        }
+
+        .active-dot::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 4px;
+        background: #bd0014;
+        border-radius: 50%;
+        }
+
+        .glass-effect {
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+        darkMode: "class",
+        theme: {
+        extend: {
+        "colors": {
+        "secondary-fixed": "#dae2fd",
+        "secondary-fixed-dim": "#bec6e0",
+        "primary-container": "#eb0a1e",
+        "on-secondary-fixed": "#131b2e",
+        "secondary-container": "#dae2fd",
+        "secondary": "#565e74",
+        "on-secondary": "#ffffff",
+        "surface-variant": "#e0e3e5",
+        "on-tertiary": "#ffffff",
+        "on-primary-fixed": "#410002",
+        "tertiary": "#4e5e74",
+        "background": "#f7f9fb",
+        "surface-dim": "#d8dadc",
+        "surface-container": "#eceef0",
+        "on-tertiary-fixed-variant": "#38485d",
+        "on-secondary-fixed-variant": "#3f465c",
+        "on-secondary-container": "#5c647a",
+        "outline": "#936e6a",
+        "primary-fixed": "#ffdad6",
+        "outline-variant": "#e9bcb7",
+        "on-tertiary-fixed": "#0b1c30",
+        "surface-tint": "#c00014",
+        "surface": "#f7f9fb",
+        "inverse-surface": "#2d3133",
+        "on-surface": "#191c1e",
+        "on-primary-container": "#fffeff",
+        "surface-container-highest": "#e0e3e5",
+        "on-error-container": "#93000a",
+        "tertiary-fixed-dim": "#b7c8e1",
+        "tertiary-fixed": "#d3e4fe",
+        "on-primary": "#ffffff",
+        "inverse-on-surface": "#eff1f3",
+        "error": "#ba1a1a",
+        "primary": "#bd0014",
+        "on-surface-variant": "#5e3f3b",
+        "surface-container-lowest": "#ffffff",
+        "on-tertiary-container": "#fffeff",
+        "surface-container-low": "#f2f4f6",
+        "on-error": "#ffffff",
+        "inverse-primary": "#ffb4ab",
+        "surface-bright": "#f7f9fb",
+        "surface-container-high": "#e6e8ea",
+        "tertiary-container": "#67778e",
+        "primary-fixed-dim": "#ffb4ab",
+        "on-background": "#191c1e",
+        "on-primary-fixed-variant": "#93000d",
+        "error-container": "#ffdad6"
+        },
+        "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+        },
+        "spacing": {
+        "gutter": "24px",
+        "sm": "16px",
+        "container-max": "1440px",
+        "xs": "8px",
+        "lg": "32px",
+        "md": "24px",
+        "xl": "48px",
+        "base": "4px"
+        },
+        "fontFamily": {
+        "label-md": ["Inter", "Noto Sans Thai"],
+        "body-sm": ["Inter", "Noto Sans Thai"],
+        "headline-md": ["Inter", "Noto Sans Thai"],
+        "headline-lg": ["Inter", "Noto Sans Thai"],
+        "body-lg": ["Inter", "Noto Sans Thai"]
+        },
+        "fontSize": {
+        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+        }
+        }
+        }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- TopNavBar -->
+    <header class="bg-surface docked full-width top-0 border-b border-surface-variant shadow-sm z-50 sticky">
+    </header>
+    <main class="max-w-container-max mx-auto px-gutter py-xl">
+        <!-- Section 1: Header Section -->
+        <section class="mb-xl">
+            <div class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm p-xl relative overflow-hidden"
+                 style="transform: translateY(0px); transition: transform 0.2s ease-out;">
+                <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+                    <div>
+                        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">บริการสั่งอาหารโรงอาหาร</h1>
+                        <p class="font-body-lg text-body-lg text-secondary">ระบบบริการโรงอาหารสำหรับพนักงาน | Siam
+                            Toyota Manufacturing</p>
+                        </div>
+                        <div
+                            class="bg-surface-container-low p-sm rounded-lg flex gap-md items-center border border-surface-variant">
+                            <div class="text-center">
+                                <p class="font-label-md text-label-md text-secondary">ยอดคงเหลือ</p>
+                                <p class="font-headline-md text-headline-md text-primary">฿ 1,250.00</p>
+                            </div>
+                            <div class="w-px h-10 bg-surface-variant"></div>
+                            <span class="material-symbols-outlined text-primary text-[32px]">account_balance_wallet</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Section 2: ปฏิทินโรงอาหาร (Full 30-day Calendar) -->
+            <section class="mb-xl">
+                <div class="flex items-center justify-between mb-md">
+                    <h2 class="font-headline-md text-headline-md flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-primary">calendar_month</span>
+                        ปฏิทินโรงอาหาร
+                    </h2>
+                    <div class="flex items-center gap-md">
+                        <span class="text-body-sm text-secondary font-bold">มิถุนายน 2569</span>
+                        <div class="flex gap-xs">
+                            <button
+                                class="p-xs rounded-lg border border-surface-variant hover:bg-surface-container-low transition-colors"><span
+                                class="material-symbols-outlined">chevron_left</span></button>
+                                <button
+                                    class="p-xs rounded-lg border border-surface-variant hover:bg-surface-container-low transition-colors"><span
+                                    class="material-symbols-outlined">chevron_right</span></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm overflow-hidden">
+                            <!-- Days of Week Header -->
+                            <div class="grid grid-cols-7 bg-surface-container-low border-b border-surface-variant">
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">อา.</div>
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">จ.</div>
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">อ.</div>
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">พ.</div>
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">พฤ.</div>
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">ศ.</div>
+                                <div class="py-sm text-center font-label-md text-label-md text-secondary">ส.</div>
+                            </div>
+                            <!-- Calendar Grid (Full 30-day view) -->
+                            <div class="grid grid-cols-7 border-collapse" id="calendar-grid">
+                                <!-- Script below generates cells for day 1-30 once -->
+                            </div>
+                            <script>
+                                const calendarGrid = document.getElementById('calendar-grid');
+                                calendarGrid.innerHTML = ''; // Clear existing content to prevent duplicates
+
+                                // Add leading empty cells (Friday start for June 2569)
+                                for (let i = 0; i < 5; i++) {
+                                const emptyCell = document.createElement('div');
+                                emptyCell.className = "h-32 p-xs border-r border-b border-surface-variant opacity-40 bg-surface-container-low";
+                                calendarGrid.appendChild(emptyCell);
+                                }
+
+                                for (let i = 1; i <= 30; i++) {
+                                const isCurrent = i === 2;
+                                const isSpecialSaturday = (i === 16 || i === 30);
+                                const cell = document.createElement('div');
+                                cell.className = `h-32 p-xs border-r border-b ${isCurrent ? 'border-primary bg-primary/5' : 'border-surface-variant'} hover:bg-surface-container-low transition-colors`;
+
+                                const statusRow = (label, isOpen) => `
+                                <div class="flex justify-between items-center text-[9px] px-1 rounded ${isOpen ? 'bg-green-50 text-green-700' : 'bg-surface-variant text-secondary'}">
+                                <span class="flex items-center gap-1 font-bold">
+                                <span class="material-symbols-outlined text-[10px]">${isOpen ? 'light_mode' : 'block'}</span>
+                                <span class="material-symbols-outlined text-[10px]">${isOpen ? 'dark_mode' : ''}</span>
+                                ${label}
+                                </span>
+                                <span class="font-black text-[8px] uppercase">${isOpen ? 'OPEN' : 'CLOSED'}</span>
+                                </div>
+                                `;
+
+                                cell.innerHTML = `
+                                <div class="flex justify-between items-center mb-xs">
+                                <span class="font-headline-md text-body-lg ${isCurrent ? 'text-primary font-bold' : 'text-on-surface'}">${i}</span>
+                                ${isCurrent ? '<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>' : ''}
+                                </div>
+                                <div class="space-y-1">
+                                ${statusRow('C1', true)}
+                                ${statusRow('C2', !isSpecialSaturday)}
+                                ${statusRow('C3', !isSpecialSaturday)}
+                                </div>
+                                `;
+                                calendarGrid.appendChild(cell);
+                                }
+                            </script>
+                        </div>
+                    </section>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+                        <!-- Section 3: สถานะโรงอาหาร (Daily Summary) -->
+                        <div class="lg:col-span-1">
+                            <h2 class="font-headline-md text-headline-md mb-md flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-primary">analytics</span>
+                                สถานะประจำวัน
+                            </h2>
+                            <div class="space-y-sm">
+                                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm">
+                                    <div class="flex justify-between items-center mb-sm">
+                                        <h3 class="font-headline-md text-headline-md">โรงอาหาร 1</h3>
+                                        <span
+                                        class="px-xs py-base bg-green-50 text-green-700 text-[10px] rounded-full font-bold">สถานะปกติ</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-sm">
+                                        <div class="bg-surface-container-low p-sm rounded-lg text-center">
+                                            <p class="font-label-md text-label-md text-secondary">กะกลางวัน</p>
+                                            <p class="text-green-600 font-bold">เปิดบริการ</p>
+                                        </div>
+                                        <div class="bg-surface-container-low p-sm rounded-lg text-center">
+                                            <p class="font-label-md text-label-md text-secondary">กะกลางคืน</p>
+                                            <p class="text-green-600 font-bold">เปิดบริการ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm">
+                                    <div class="flex justify-between items-center mb-sm">
+                                        <h3 class="font-headline-md text-headline-md">โรงอาหาร 2</h3>
+                                        <span
+                                        class="px-xs py-base bg-green-50 text-green-700 text-[10px] rounded-full font-bold">สถานะปกติ</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-sm">
+                                        <div class="bg-surface-container-low p-sm rounded-lg text-center">
+                                            <p class="font-label-md text-label-md text-secondary">กะกลางวัน</p>
+                                            <p class="text-green-600 font-bold">เปิดบริการ</p>
+                                        </div>
+                                        <div class="bg-surface-container-low p-sm rounded-lg text-center">
+                                            <p class="font-label-md text-label-md text-secondary">กะกลางคืน</p>
+                                            <p class="text-green-600 font-bold">เปิดบริการ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm">
+                                    <div class="flex justify-between items-center mb-sm">
+                                        <h3 class="font-headline-md text-headline-md">โรงอาหาร 3</h3>
+                                        <span
+                                        class="px-xs py-base bg-green-50 text-green-700 text-[10px] rounded-full font-bold">สถานะปกติ</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-sm">
+                                        <div class="bg-surface-container-low p-sm rounded-lg text-center">
+                                            <p class="font-label-md text-label-md text-secondary">กะกลางวัน</p>
+                                            <p class="font-bold text-green-600">เปิดบริการ</p>
+                                        </div>
+                                        <div class="bg-surface-container-low p-sm rounded-lg text-center">
+                                            <p class="font-label-md text-label-md text-secondary">กะกลางคืน</p>
+                                            <p class="font-bold text-green-600">เปิดบริการ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Section 4: เมนูประจำวัน (Daily Menu) -->
+                        <div class="lg:col-span-2">
+                            <div class="flex items-center justify-between mb-md">
+                                <h2 class="font-headline-md text-headline-md flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-primary">restaurant_menu</span>
+                                    เมนูแนะนำวันนี้
+                                </h2>
+                                <button class="text-primary font-label-md text-label-md hover:underline flex items-center">
+                                    ดูเมนูทั้งหมด <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                <!-- Food Card 1 -->
+                                <div class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-all group"
+                                     style="transform: translateY(0px); transition: transform 0.2s ease-out;">
+                                    <div class="h-48 overflow-hidden relative">
+                                        <img alt="ข้าวกะเพราไก่ไข่ดาว"
+                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFkS4XSdzRStrYbKBqCUmuwgE1APvqaCIHdNKF3m_OzEq_m5_RMOnJ5rFr1TEFSZXlDTg2f11BazGo46_R5y3eLzJK4zNizHQnDmdRuaBa9_f6ZZz3U87P6nEa7owlXSTwTm-pkJZccfLXwiJN1TrfGV-oKcH980gwf0leqY4AqQ2t8Irn4J4FQjByyDUWub72ZSkDHTv2naoMvBTy5ELWFIrNkQtaDa4mDD5Y0NcHIxzJRPUBCJAEHkI3VQ5MmNEgfInlYg_YDw" />
+                                        <div
+                                            class="absolute top-sm left-sm bg-primary text-on-primary px-xs py-base rounded font-label-md text-label-md">
+                                            แนะนำ</div>
+                                        </div>
+                                        <div class="p-md">
+                                            <div class="flex justify-between items-start mb-xs">
+                                                <h4 class="font-headline-md text-headline-md">ข้าวกะเพราไก่ไข่ดาว</h4>
+                                                <span class="text-primary font-bold">45 THB</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-green-600 font-body-sm text-body-sm flex items-center gap-1">
+                                                    <span class="w-2 h-2 bg-green-600 rounded-full"></span> พร้อมจำหน่าย
+                                                </span>
+                                                <button
+                                                    class="p-xs bg-surface-container-low rounded-full hover:bg-primary-container hover:text-on-primary transition-colors">
+                                                    <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Food Card 2 -->
+                                    <div class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-all group"
+                                         style="transform: translateY(0px); transition: transform 0.2s ease-out;">
+                                        <div class="h-48 overflow-hidden relative">
+                                            <img alt="ก๋วยเตี๋ยวต้มยำ"
+                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXGyUjryaDdVcnTwHl8Ay_BlNm-WXh1IB7IQm1tpwgfvfk3lvojrFxlvqQde8gbWC_X-6orV3_-8SMYcgldqdykZZqg61btel6GsCquNwkSgwefjEbmSHfF737cFqnj3SJ3bUM9Rts7F1i4bj6V1uVhIZwApIQC59zc6l3PqpO_6naiaLF11k9zekOrgm5vM7Q_1wfHhJRXIZa4TLrQUAy-6pjoemAduzHGG7b5HH16mjKEz4xYgiuN2u-PMArnYRbC2Wt9OewyQ" />
+                                            <div
+                                                class="absolute top-sm left-sm bg-secondary text-on-secondary px-xs py-base rounded font-label-md text-label-md">
+                                                ขายดี</div>
+                                            </div>
+                                            <div class="p-md">
+                                                <div class="flex justify-between items-start mb-xs">
+                                                    <h4 class="font-headline-md text-headline-md">ก๋วยเตี๋ยวต้มยำกุ้ง</h4>
+                                                    <span class="text-primary font-bold">55 THB</span>
+                                                </div>
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-green-600 font-body-sm text-body-sm flex items-center gap-1">
+                                                        <span class="w-2 h-2 bg-green-600 rounded-full"></span> พร้อมจำหน่าย
+                                                    </span>
+                                                    <button
+                                                        class="p-xs bg-surface-container-low rounded-full hover:bg-primary-container hover:text-on-primary transition-colors">
+                                                        <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Food Card 3 -->
+                                        <div
+                                            class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-all group">
+                                            <div class="h-48 overflow-hidden relative">
+                                                <img alt="แกงเขียวหวานไก่"
+                                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV59b1-4g-9_3Xlso_K7a_XT8iZlwMguG3m96y1iHvLHf5i_Ec8EzbXWnVN3k6M7G3RCL14H7z0sNAU9rPXsJE5S2e1IptQD-4fVWXy-cwWW2MXK3wCgh625QXVFkv6MhrN4n2bNZsk7oK2tm5wxCyliKYqBZWL0mP-j7kFcynKj-S4jLeVhON9kNekBKKQVLepQip8odTz3II6lWXkbZ3anjGSx3weXGicQXOUlnUZK0P0xMJthLA3FGoZ4kiAMOSOI1dBaggQw" />
+                                                <div
+                                                    class="absolute top-sm left-sm bg-primary text-on-primary px-xs py-base rounded font-label-md text-label-md">
+                                                    แนะนำ</div>
+                                                </div>
+                                                <div class="p-md">
+                                                    <div class="flex justify-between items-start mb-xs">
+                                                        <h4 class="font-headline-md text-headline-md">แกงเขียวหวานไก่</h4>
+                                                        <span class="text-primary font-bold">45 THB</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center">
+                                                        <span class="text-green-600 font-body-sm text-body-sm flex items-center gap-1">
+                                                            <span class="w-2 h-2 bg-green-600 rounded-full"></span> พร้อมจำหน่าย
+                                                        </span>
+                                                        <button
+                                                            class="p-xs bg-surface-container-low rounded-full hover:bg-primary-container hover:text-on-primary transition-colors">
+                                                            <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Section 5: ปุ่มการใช้งาน (Actions) -->
+                                <section class="mt-xl flex flex-col md:flex-row justify-center items-center gap-md">
+                                    <a asp-controller="Home" asp-action="ordermenu"
+                                        class="w-full md:w-64 bg-primary text-on-primary font-headline-md text-headline-md py-md rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-sm">
+                                        <span class="material-symbols-outlined" data-weight="fill">shopping_basket</span>
+                                        สั่งอาหาร
+                                    </a>
+                                    <a asp-controller="Home" asp-action="order"
+                                        class="w-full md:w-64 border-2 border-surface-variant text-secondary font-headline-md text-headline-md py-md rounded-xl hover:bg-surface-container-low transition-all flex items-center justify-center gap-sm">
+                                        <span class="material-symbols-outlined">list_alt</span>
+                                        ดูคำสั่งซื้อของฉัน
+                                    </a>
+                                </section>
+                            </main>
+                            <!-- Footer -->
+                            <footer class="bg-surface-container-lowest full-width bottom border-t border-surface-variant mt-xl">
+                            </footer>
+                            <script>
+                                document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+                                card.addEventListener('mouseenter', () => {
+                                if (!card.classList.contains('opacity-80') && card.style.transform !== undefined) {
+                                card.style.transform = 'translateY(-2px)';
+                                card.style.transition = 'transform 0.2s ease-out';
+                                }
+                                });
+                                card.addEventListener('mouseleave', () => {
+                                card.style.transform = 'translateY(0px)';
+                                });
+                                });
+                            </script>
+                        </body>
+                    </html>

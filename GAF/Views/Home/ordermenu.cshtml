@@ -1,0 +1,508 @@
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="light" lang="th" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Siam Toyota Cafeteria - Food Ordering</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Sarabun:wght@300;400;600;700&amp;display=swap"
+    rel="stylesheet">
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+    <style>
+        body {
+        font-family: 'Sarabun', 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+        }
+
+        .glass-panel {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Custom scrollbar for order list */
+        .custom-scroll::-webkit-scrollbar {
+        width: 4px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+        background: transparent;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+        background: #e0e3e5;
+        border-radius: 10px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+        darkMode: "class",
+        theme: {
+        extend: {
+        "colors": {
+        "tertiary-container": "#67778e",
+        "on-tertiary-container": "#fffeff",
+        "on-tertiary-fixed": "#0b1c30",
+        "on-primary": "#ffffff",
+        "on-tertiary": "#ffffff",
+        "surface-variant": "#e0e3e5",
+        "on-secondary-container": "#5c647a",
+        "tertiary": "#4e5e74",
+        "surface-bright": "#f7f9fb",
+        "on-surface-variant": "#5e3f3b",
+        "primary-fixed-dim": "#ffb4ab",
+        "background": "#f7f9fb",
+        "secondary": "#565e74",
+        "tertiary-fixed-dim": "#b7c8e1",
+        "outline-variant": "#e9bcb7",
+        "on-surface": "#191c1e",
+        "on-error-container": "#93000a",
+        "on-primary-container": "#fffeff",
+        "surface-container": "#eceef0",
+        "outline": "#936e6a",
+        "surface-tint": "#c00014",
+        "surface-container-low": "#f2f4f6",
+        "on-secondary-fixed-variant": "#3f465c",
+        "on-primary-fixed": "#410002",
+        "error-container": "#ffdad6",
+        "surface-dim": "#d8dadc",
+        "surface-container-high": "#e6e8ea",
+        "error": "#ba1a1a",
+        "on-error": "#ffffff",
+        "on-tertiary-fixed-variant": "#38485d",
+        "on-primary-fixed-variant": "#93000d",
+        "inverse-on-surface": "#eff1f3",
+        "surface-container-lowest": "#ffffff",
+        "on-secondary": "#ffffff",
+        "inverse-primary": "#ffb4ab",
+        "tertiary-fixed": "#d3e4fe",
+        "on-background": "#191c1e",
+        "on-secondary-fixed": "#131b2e",
+        "secondary-fixed-dim": "#bec6e0",
+        "secondary-container": "#dae2fd",
+        "primary": "#bd0014",
+        "surface-container-highest": "#e0e3e5",
+        "surface": "#f7f9fb",
+        "secondary-fixed": "#dae2fd",
+        "primary-fixed": "#ffdad6",
+        "primary-container": "#eb0a1e",
+        "inverse-surface": "#2d3133"
+        },
+        "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "8px",
+        "xl": "12px",
+        "full": "9999px"
+        },
+        "spacing": {
+        "sm": "16px",
+        "gutter": "24px",
+        "md": "24px",
+        "xs": "8px",
+        "xl": "48px",
+        "base": "4px",
+        "lg": "32px",
+        "container-max": "1440px"
+        },
+        "fontFamily": {
+        "headline-md": ["Inter", "Sarabun"],
+        "headline-lg": ["Inter", "Sarabun"],
+        "label-md": ["Inter", "Sarabun"],
+        "body-lg": ["Inter", "Sarabun"],
+        "body-sm": ["Inter", "Sarabun"],
+        "headline-lg-mobile": ["Inter", "Sarabun"]
+        },
+        "fontSize": {
+        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+        }
+        },
+        },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- Header / TopNavBar (Based on JSON Anchors) -->
+
+    <main class="max-w-container-max mx-auto px-gutter pt-4 pb-md">
+        <!-- Top Controls Section -->
+        <section class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-surface-variant mb-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+                <div class="flex flex-wrap items-center gap-sm">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-label-md text-secondary">เลือกโรงอาหาร</label>
+                        <select
+                            class="form-select border-outline-variant rounded-lg text-body-sm focus:ring-primary focus:border-primary pr-10">
+                            <option>Canteen 1 (Main)</option>
+                            <option>Canteen 2 (Tech Center)</option>
+                            <option>Canteen 3 (Logistics)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-label-md text-secondary">เลือกเวลาที่จะรับ</label>
+                        <select
+                            class="form-select border-outline-variant rounded-lg text-body-sm focus:ring-primary focus:border-primary pr-10">
+                            <option>11:00</option>
+                            <option>11:30</option>
+                            <option>12:00</option>
+                            <option>12:30</option>
+                            <option>17:00</option>
+                            <option>17:30</option>
+                            <option>18:00</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-1 flex-1 min-w-[240px]">
+                        <label class="text-label-md text-secondary">ค้นหาเมนูอาหาร...</label>
+                        <div class="relative">
+                            <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+                            <input
+                            class="w-full pl-10 pr-4 py-2 border-outline-variant rounded-lg text-body-sm focus:ring-primary focus:border-primary" type="text">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-label-md text-secondary">สถานะคิว</label>
+                        <div
+                            class="flex items-center gap-2 px-3 py-2 bg-primary/10 rounded-lg border border-primary/20">
+                            <span class="material-symbols-outlined text-primary text-[20px]">group</span>
+                            <span class="text-body-sm font-bold text-primary">จำนวนคิวทั้งหมด: 15</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end ml-auto text-right">
+                        <div class="flex items-center gap-2 text-primary font-bold">
+                            <span class="material-symbols-outlined">calendar_today</span>
+                            <span class="text-headline-md">2 มิถุนายน 2569</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+            <!-- Main Content: Menu Grid -->
+            <div class="lg:col-span-8">
+                <div class="flex items-center justify-between mb-md">
+                    <h2 class="text-headline-md font-headline-md text-on-surface">รายการเมนูวันนี้</h2>
+                    <div class="flex gap-2">
+                        <button
+                        class="px-3 py-1 rounded-full bg-primary/10 text-primary text-label-md font-bold">ทั้งหมด</button>
+                        <button
+                        class="px-3 py-1 rounded-full hover:bg-surface-container-high text-secondary text-label-md">อาหารไทย</button>
+                        <button
+                        class="px-3 py-1 rounded-full hover:bg-surface-container-high text-secondary text-label-md">อาหารเส้น</button>
+                        <button
+                        class="px-3 py-1 rounded-full hover:bg-surface-container-high text-secondary text-label-md">ของหวาน</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-md">
+                    <!-- Menu Item 1 (Special Image) -->
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-surface-variant shadow-sm hover:shadow-md transition-all group flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img alt="แกงเขียวหวานไก่"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 src="https://lh3.googleusercontent.com/aida/AP1WRLvMA34-ym0LLdVxx7qfahdlZLk-5P16xY-2zUIPRxWI7WP4Xiwq8XqRFzMIsFXo5XM3MYJw8D1jOEiUI9AlFRAoVH4zqqGimR6rbA_apB_fYJBMP0O0eNCmLd_C6TZaWGg_W2mqy9edjVZw40A0wI-ehVyVZYo9-QThQ5jTq6FHU5lnIkwnifb5xlFvSaoAn_meTYrL87ZEb5zwahjNo3zCaV6mFeDVWk1PDwQwY0qCIHhHqq04A_JprQ">
+                            <div class="absolute top-2 left-2 flex gap-1">
+                                <span
+                                class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">แนะนำ</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-body-lg text-on-surface line-clamp-1">แกงเขียวหวานไก่</h3>
+                                <span class="text-primary font-bold text-body-lg whitespace-nowrap">45 THB</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">พร้อมจำหน่าย</span>
+
+                            </div>
+                            <button
+                                class="mt-auto w-full bg-primary text-white py-2 rounded-lg font-bold text-body-sm hover:bg-primary-container transition-colors active:scale-95 duration-150">
+                                เพิ่มลงรายการ
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Menu Item 2 -->
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-surface-variant shadow-sm hover:shadow-md transition-all group flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img alt="ข้าวกะเพราไก่ไข่ดาว"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 data-alt="A vibrant plate of Thai Basil Chicken with a perfectly fried crispy egg on top, served with jasmine rice. The photography is professional with bright, high-key lighting, emphasizing the freshness of the ingredients. The background is clean and minimalist, following the modern corporate cafeteria aesthetic with subtle red accents to align with the Siam Toyota brand identity."
+                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX7J92H2ZrSeMTFz2E13vGhYsdhsxjhQ13jEHT72d0seHBddAjtmEUIYRJOp2hziHwYqvSEyr6DrFg8AkAzbAyUnWApGohC1ialslvVXO1dHkESl1yEuywmf66nBE-uIuw5bJoI5flFK9-dbb8LEb44GlAn5rJyyMhsztF7j656TUMcs8cLx89BbIQl4fGRjB6uGq_YDK9oNPOOH68_1yftn8FvxrWoIChK46ce5f9X3Iyqkm7rAon3RP5wOGkiD1kP7e8vQ9TnQ">
+                            <div class="absolute top-2 left-2 flex gap-1">
+                                <span
+                                class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">ขายดี</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-body-lg text-on-surface line-clamp-1">ข้าวกะเพราไก่ไข่ดาว</h3>
+                                <span class="text-primary font-bold text-body-lg whitespace-nowrap">45 THB</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">พร้อมจำหน่าย</span>
+
+                            </div>
+                            <button
+                                class="mt-auto w-full bg-primary text-white py-2 rounded-lg font-bold text-body-sm hover:bg-primary-container transition-colors active:scale-95 duration-150">
+                                เพิ่มลงรายการ
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Menu Item 3 (Out of Stock) -->
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-surface-variant shadow-sm opacity-80 flex flex-col">
+                        <div class="relative h-44 overflow-hidden grayscale">
+                            <img alt="ก๋วยเตี๋ยวต้มยำ" class="w-full h-full object-cover"
+                                 data-alt="A bowl of spicy Thai Tom Yum noodles with shrimp and aromatic herbs. The image is captured in a bright, modern studio setting with a clean white aesthetic. For the UI state, it is presented with a slight grayscale effect to indicate it is unavailable. The lighting remains professional and high-quality, fitting the corporate design system."
+                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv7egJuEZlgtfOKTyl_NDhEQV2cCHU_GbUMRgfX0dHTO0yFjNTf3enP9EewXD1iY39j34nBZA5gAsQN7H3fQd2KPQ8ljFUkdf0Wb7i0H9YpgHHfh4CWGaBLYkKEUfh8eGSfpkrymm1otkkCrGoA4dnCbMoyPG89AEAdgtyikfpQ-vF6FaZxeG3QSqWfSVe5imOwA69QbOAGuesvcyuXcBFQR9wPjIughK0pbHDTusn1K85XLm-HoQF2q3iwiTDwxlrdCFE7HS0KQ">
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                                <span
+                                class="bg-white/90 text-on-surface font-bold px-4 py-1 rounded-full text-body-sm shadow-lg">ของหมดชั่วคราว</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-body-lg text-on-surface line-clamp-1">ก๋วยเตี๋ยวต้มยำกุ้ง</h3>
+                                <span class="text-secondary font-bold text-body-lg whitespace-nowrap">55 THB</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                class="bg-surface-container-high text-secondary text-[10px] font-bold px-2 py-0.5 rounded uppercase">หมด</span>
+
+                            </div>
+                            <button
+                                class="mt-auto w-full bg-surface-container-high text-secondary py-2 rounded-lg font-bold text-body-sm cursor-not-allowed"
+                                disabled="">
+                                เพิ่มลงรายการ
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Menu Item 4 -->
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-surface-variant shadow-sm hover:shadow-md transition-all group flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img alt="ผัดไทยกุ้งสด"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 data-alt="Classic Pad Thai noodles with fresh shrimp, peanuts, and lime on a white plate. High-quality food photography with natural, bright light. The overall mood is appetizing and professional, set against a neutral, high-end cafeteria background to ensure visual consistency with the light-mode UI."
+                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcP29GnLhA2eBV2ev-heJmUcK4F0xLhEZMS2-8C3jLQ80_USc1U2Y4DNJvq-3F1Z1P02m7AzgURS54MC3rFdj0LF3k_rK84fUeTDHNV4cHgQmlpZhknRw-USHzF2ApxeqUiTmxVqaqtWKl0R7sB-rP_cKQuiVOOF56B7Z6aubD9NP7RM607Qp7LeLwfo4Bo_N4GE54VHRWuBESkfICNUZZnr4JLWAdy4u4mz1rX9bU_JNE-SAkEnyI6aieSItJ7o7NaoLkTwk8Bw">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-body-lg text-on-surface line-clamp-1">ผัดไทยกุ้งสด</h3>
+                                <span class="text-primary font-bold text-body-lg whitespace-nowrap">60 THB</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">พร้อมจำหน่าย</span>
+
+                            </div>
+                            <button
+                                class="mt-auto w-full bg-primary text-white py-2 rounded-lg font-bold text-body-sm hover:bg-primary-container transition-colors active:scale-95 duration-150">
+                                เพิ่มลงรายการ
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Menu Item 5 -->
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-surface-variant shadow-sm hover:shadow-md transition-all group flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img alt="ข้าวหมูแดง"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 data-alt="Red BBQ Pork with rice, boiled egg, and sweet sauce. The food is arranged neatly on a ceramic plate, shot from a top-down perspective in a bright, professionally lit environment. The colors are rich and vibrant, contrasted against a minimalist light-mode background to maintain institutional speed and clarity."
+                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbuoAsmf420fOkz7ku7FAQ5vZMOgj2smlelz7sFpcZX3omZ7gh4LMav1iglFTv5T72W4g3Fzr2Yj8I8mB93Z6gWLUGLFaAUuPvK03peomQTPsLPXiIEJverekV3Eo7UAnVFaIdLKW19AUjoXQHLAX6lTBuKwQtoZ8-Fepx6E-gHd5EX8Pg7zcEFb3CzWi9VBH_KcqkRCWoVoZNatc1D2GOMgPJyn5zgCmuIjtSmFsr3y7rQPrUHHMfB16EsgqoHYQrJzo3JQ_B8g">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-body-lg text-on-surface line-clamp-1">ข้าวหมูแดงพิเศษ</h3>
+                                <span class="text-primary font-bold text-body-lg whitespace-nowrap">50 THB</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">พร้อมจำหน่าย</span>
+
+                            </div>
+                            <button
+                                class="mt-auto w-full bg-primary text-white py-2 rounded-lg font-bold text-body-sm hover:bg-primary-container transition-colors active:scale-95 duration-150">
+                                เพิ่มลงรายการ
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Menu Item 6 -->
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-surface-variant shadow-sm hover:shadow-md transition-all group flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img alt="ส้มตำไทย"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 data-alt="Freshly made Som Tum (Papaya Salad) with vibrant red chili and peanuts in a white bowl. Bright, crisp professional photography that highlights the texture and freshness. The setting is clean and corporate, utilizing a high-key light-mode aesthetic that communicates reliability and efficiency."
+                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY37NRitIY1LDQL6sgbaQjziQ0xUkiMygO2SpzmOHxOz3Y1ZCHKJ4ZJsuVzmMNB1-Rx9tPu1kLLtNsZBeJzzPRaEtFHdr7IVll5mXP5mdf5bMdaDyI5zapkh-RTw0DYscReZQ7aWU3ZdG6GKCxZGPdvY1pTM-Hnm6b_4-rKaRvmf6wkHQ49VdrHlZ5MXdJrps9DGV8XsX2VCxmis0gb0ssNbfKJp63PWASMS0Wn_HXBQrltnZ_kA5afPUdKIXJ-XeJL1ooqAoHGw">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-body-lg text-on-surface line-clamp-1">ส้มตำไทยไข่เค็ม</h3>
+                                <span class="text-primary font-bold text-body-lg whitespace-nowrap">40 THB</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">พร้อมจำหน่าย</span>
+
+                            </div>
+                            <button
+                                class="mt-auto w-full bg-primary text-white py-2 rounded-lg font-bold text-body-sm hover:bg-primary-container transition-colors active:scale-95 duration-150">
+                                เพิ่มลงรายการ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-lg flex justify-center gap-4">
+
+
+                </div>
+            </div>
+            <!-- Right Sidebar: Order Summary -->
+            <aside class="lg:col-span-4">
+                <div
+                    class="bg-white rounded-xl shadow-lg border border-surface-variant flex flex-col h-fit sticky top-24 max-h-[calc(100vh-120px)]">
+                    <div class="p-md border-b border-surface-variant flex items-center justify-between">
+                        <h2 class="text-headline-md font-headline-md text-on-surface">สรุปรายการสั่งอาหาร</h2>
+                        <span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full">3
+                            รายการ</span>
+                        </div>
+                        <!-- Items List -->
+                        <div class="flex-1 overflow-y-auto custom-scroll p-md space-y-md">
+                            <!-- Order Item 1 -->
+                            <div class="flex items-center gap-3">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-high">
+                                    <img alt="Item" class="w-full h-full object-cover"
+                                         src="https://lh3.googleusercontent.com/aida/AP1WRLvMA34-ym0LLdVxx7qfahdlZLk-5P16xY-2zUIPRxWI7WP4Xiwq8XqRFzMIsFXo5XM3MYJw8D1jOEiUI9AlFRAoVH4zqqGimR6rbA_apB_fYJBMP0O0eNCmLd_C6TZaWGg_W2mqy9edjVZw40A0wI-ehVyVZYo9-QThQ5jTq6FHU5lnIkwnifb5xlFvSaoAn_meTYrL87ZEb5zwahjNo3zCaV6mFeDVWk1PDwQwY0qCIHhHqq04A_JprQ">
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-body-sm text-on-surface truncate">แกงเขียวหวานไก่</h4>
+                                    <p class="text-label-md text-primary">45 THB</p>
+                                </div>
+                                <div class="flex items-center gap-3 bg-surface-container-low p-1 rounded-lg">
+                                    <button
+                                        class="w-6 h-6 flex items-center justify-center rounded bg-white border border-outline-variant hover:bg-primary/5 transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                                    </button>
+                                    <span class="font-bold text-body-sm w-4 text-center">1</span>
+                                    <button
+                                        class="w-6 h-6 flex items-center justify-center rounded bg-white border border-outline-variant hover:bg-primary/5 transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">add</span>
+                                    </button>
+                                </div>
+                                <button class="text-secondary hover:text-error transition-colors p-1">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                            <!-- Order Item 2 -->
+                            <div class="flex items-center gap-3">
+                                <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-high">
+                                    <img alt="Item" class="w-full h-full object-cover"
+                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr32tqLKdzinkUk02RV1P2cqeC0831S_SdYjz55S109v29gFHd5Hjb3Hxm1u0XVcBo-1ik--3P_zeHviGDdb11bY3MRtBhZUPrMw1-lmrELgKEn4P5KVpLRMl9sA4_sYG98DZ_A77d1Jx-QVLU0NPTbdHAsvY_23N0X6VXpRLF1IAL1Oa4g2LJ-_8ksKOrs-How0QpctOsAwcRHWdemb4C9pYoUGuooRVEDJs20EpXoiGue84mKR_wNDAu700U4jjhLeJocADc1Q">
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-body-sm text-on-surface truncate">ข้าวกะเพราไก่ไข่ดาว</h4>
+                                    <p class="text-label-md text-primary">45 THB</p>
+                                </div>
+                                <div class="flex items-center gap-3 bg-surface-container-low p-1 rounded-lg">
+                                    <button
+                                        class="w-6 h-6 flex items-center justify-center rounded bg-white border border-outline-variant hover:bg-primary/5 transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                                    </button>
+                                    <span class="font-bold text-body-sm w-4 text-center">2</span>
+                                    <button
+                                        class="w-6 h-6 flex items-center justify-center rounded bg-white border border-outline-variant hover:bg-primary/5 transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">add</span>
+                                    </button>
+                                </div>
+                                <button class="text-secondary hover:text-error transition-colors p-1">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                            <!-- Empty space/Divider -->
+                            <div class="pt-4 mt-4 border-t border-dashed border-outline-variant">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-body-sm text-secondary">ยอดรวมก่อนหักภาษี</span>
+                                    <span class="text-body-sm font-semibold">135.00 THB</span>
+                                </div>
+                                <div class="flex justify-between items-center text-primary">
+                                    <span class="text-body-sm font-bold">ส่วนลดพนักงาน (10%)</span>
+                                    <span class="text-body-sm font-bold">-13.50 THB</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Footer / Checkout -->
+                        <div class="p-md bg-surface-container-lowest border-t border-surface-variant rounded-b-xl">
+                            <div class="flex justify-between items-end mb-md">
+                                <div>
+                                    <p class="text-label-md text-secondary mb-1">ยอดชำระสุทธิ</p>
+                                    <p class="text-[12px] text-green-600 font-bold">เครดิตคงเหลือ: 450.00 THB</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-headline-lg text-primary leading-none block">121.50</span>
+                                    <span class="text-label-md text-secondary">THB</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button
+                                    class="w-full py-4 bg-primary text-white rounded-lg font-bold text-body-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-95">
+                                    <span class="material-symbols-outlined"
+                                          style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+                                    ยืนยันการสั่ง
+                                </button>
+                                <button
+                                    class="w-full py-3 bg-surface-container-high text-secondary rounded-lg font-bold text-body-sm flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+                                    <span class="material-symbols-outlined">close</span> ยกเลิก
+                                </button>
+                            </div>
+                            <p class="mt-4 text-center text-[11px] text-secondary">
+                                *กรุณาเตรียมรหัสพนักงานหรือ QR Code เพื่อรับอาหาร
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <script>
+            // Micro-interactions
+            document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function (e) {
+            if (!this.disabled) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+            }
+            });
+            });
+        </script>
+
+
+    </body>
+</html>

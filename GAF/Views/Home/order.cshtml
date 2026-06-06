@@ -1,0 +1,384 @@
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = null;
+}
+
+<!DOCTYPE html><html class="light" lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Siam Toyota Cafeteria - My Orders</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Sarabun:wght@300;400;600;700&amp;display=swap"
+    rel="stylesheet">
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+    <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+    <!-- Integration of Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+        darkMode: "class",
+        theme: {
+        extend: {
+        "colors": {
+        "surface-container-high": "#e6e8ea",
+        "surface-container-low": "#f2f4f6",
+        "on-tertiary-container": "#fffeff",
+        "on-tertiary": "#ffffff",
+        "surface-tint": "#c00014",
+        "background": "#f7f9fb",
+        "inverse-surface": "#2d3133",
+        "primary-container": "#eb0a1e",
+        "primary": "#bd0014",
+        "inverse-primary": "#ffb4ab",
+        "on-primary-fixed": "#410002",
+        "outline": "#936e6a",
+        "on-surface-variant": "#5e3f3b",
+        "inverse-on-surface": "#eff1f3",
+        "surface": "#f7f9fb",
+        "surface-dim": "#d8dadc",
+        "surface-container-highest": "#e0e3e5",
+        "primary-fixed-dim": "#ffb4ab",
+        "tertiary-container": "#67778e",
+        "surface-variant": "#e0e3e5",
+        "on-secondary-fixed-variant": "#3f465c",
+        "tertiary": "#4e5e74",
+        "on-secondary-fixed": "#131b2e",
+        "on-primary": "#ffffff",
+        "outline-variant": "#e9bcb7",
+        "surface-container": "#eceef0",
+        "on-secondary": "#ffffff",
+        "error-container": "#ffdad6",
+        "primary-fixed": "#ffdad6",
+        "on-error": "#ffffff",
+        "on-background": "#191c1e",
+        "surface-bright": "#f7f9fb",
+        "secondary-container": "#dae2fd",
+        "on-primary-fixed-variant": "#93000d",
+        "surface-container-lowest": "#ffffff",
+        "secondary-fixed-dim": "#bec6e0",
+        "tertiary-fixed": "#d3e4fe",
+        "secondary": "#565e74",
+        "on-tertiary-fixed": "#0b1c30",
+        "on-surface": "#191c1e",
+        "on-error-container": "#93000a",
+        "tertiary-fixed-dim": "#b7c8e1",
+        "on-tertiary-fixed-variant": "#38485d",
+        "on-secondary-container": "#5c647a",
+        "error": "#ba1a1a",
+        "secondary-fixed": "#dae2fd",
+        "on-primary-container": "#fffeff"
+        },
+        "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+        },
+        "spacing": {
+        "sm": "16px",
+        "md": "24px",
+        "base": "4px",
+        "container-max": "1440px",
+        "xs": "8px",
+        "xl": "48px",
+        "lg": "32px",
+        "gutter": "24px"
+        },
+        "fontFamily": {
+        "headline-lg": ["Inter", "Sarabun"],
+        "headline-md": ["Inter", "Sarabun"],
+        "body-lg": ["Inter", "Sarabun"],
+        "body-sm": ["Inter", "Sarabun"],
+        "label-md": ["Inter", "Sarabun"]
+        },
+        "fontSize": {
+        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+        }
+        }
+        }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+        }
+
+        body {
+        font-family: 'Sarabun', 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header
+        class="bg-surface-lowest dark:bg-inverse-surface border-b border-surface-container dark:border-outline-variant shadow-sm sticky top-0 z-50">
+
+    </header>
+    <main class="flex-grow w-full max-w-container-max mx-auto px-lg md:px-xl py-lg">
+        <!-- Header Section -->
+        <div class="mb-lg">
+            <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">คำสั่งซื้อของฉัน</h1>
+            <p class="font-body-lg text-body-lg text-secondary">ตรวจสอบสถานะและติดตามคำสั่งซื้ออาหาร</p>
+        </div>
+        <!-- Filter Section -->
+        <div
+            class="bg-surface-container-lowest border border-surface-container p-sm rounded-xl shadow-sm mb-lg flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex flex-wrap gap-xs">
+                <button
+                class="px-sm py-xs rounded-full bg-primary text-on-primary font-label-md text-label-md transition-all">ทั้งหมด</button>
+                <button
+                class="px-sm py-xs rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest font-label-md text-label-md transition-all">รอรับ</button>
+                <button
+                class="px-sm py-xs rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest font-label-md text-label-md transition-all">กำลังเตรียม</button>
+                <button
+                class="px-sm py-xs rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest font-label-md text-label-md transition-all">พร้อมรับ</button>
+                <button
+                class="px-sm py-xs rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest font-label-md text-label-md transition-all">เสร็จสิ้น</button>
+                <button
+                class="px-sm py-xs rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest font-label-md text-label-md transition-all">ยกเลิก</button>
+            </div>
+            <div class="flex items-center gap-sm">
+                <div class="relative group">
+                    <span
+                    class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-sm"
+                    data-icon="calendar_today">calendar_today</span>
+                    <input
+                    class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm focus:outline-none focus:border-primary w-full md:w-40"
+                    readonly="" type="text" value="วันที่ปัจจุบัน">
+                </div>
+                <button
+                    class="p-2 bg-surface-container-low rounded-lg border border-outline-variant hover:bg-surface-container-high transition-all">
+                    <span class="material-symbols-outlined text-secondary" data-icon="filter_list">filter_list</span>
+                </button>
+            </div>
+        </div>
+        <!-- Active Order (Detailed View) -->
+        <section class="mb-xl">
+            <h2 class="font-headline-md text-headline-md mb-md flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary" data-icon="track_changes">track_changes</span>
+                คำสั่งซื้อปัจจุบัน
+            </h2>
+            <div
+                class="bg-surface-container-lowest border border-surface-container rounded-xl shadow-sm overflow-hidden">
+                <!-- Header of the detailed card -->
+                <div
+                    class="p-md border-b border-surface-container bg-surface-container-low flex justify-between items-center">
+                    <div>
+                        <div class="flex items-center gap-sm mb-1">
+                            <span class="font-headline-md text-headline-md">Order #STM-99234</span>
+                            <span
+                            class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">กำลังเตรียมอาหาร</span>
+                        </div>
+                        <p class="font-body-sm text-body-sm text-secondary">โรงอาหาร 2 (Canteen 2) • กะกลางวัน</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md text-label-md text-secondary">ราคารวม</p>
+                        <p class="font-headline-md text-headline-md text-primary">฿ 85.00</p>
+                    </div>
+                </div>
+                <!-- Interactive Progress Bar -->
+                <div class="p-lg md:px-xl">
+                    <div class="relative flex justify-between items-start mb-lg">
+                        <!-- Connecting Line -->
+                        <div class="absolute top-5 left-0 w-full h-1 bg-surface-container-highest -z-0">
+                            <div class="h-full bg-primary" style="width: 50%;"></div>
+                        </div>
+                        <!-- Step 1 -->
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white mb-2 shadow-lg">
+                                <span class="material-symbols-outlined text-xl" data-icon="check"
+                                      style="font-variation-settings: &quot;FILL&quot; 0, &quot;wght&quot; 700;">check</span>
+                            </div>
+                            <span class="font-label-md text-label-md font-bold text-on-background">รับคำสั่งซื้อ</span>
+                            <span class="text-[10px] text-secondary mt-1">11:30 น.</span>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary border-4 border-white flex items-center justify-center text-white mb-2 shadow-lg scale-110 animate-pulse">
+                                <span class="material-symbols-outlined text-xl" data-icon="cooking"
+                                      style="font-variation-settings: &quot;FILL&quot; 1;">cooking</span>
+                            </div>
+                            <span class="font-label-md text-label-md font-bold text-primary">กำลังเตรียมอาหาร</span>
+                            <span class="text-[10px] text-secondary mt-1">11:35 น.</span>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <div
+                                class="w-10 h-10 rounded-full bg-surface-container-highest border-4 border-white flex items-center justify-center text-secondary mb-2">
+                                <span class="material-symbols-outlined text-xl"
+                                      data-icon="counter_tops">countertops</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-secondary">พร้อมรับ</span>
+                            <span class="text-[10px] text-secondary mt-1">คาดการณ์ 11:45 น.</span>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <div
+                                class="w-10 h-10 rounded-full bg-surface-container-highest border-4 border-white flex items-center justify-center text-secondary mb-2">
+                                <span class="material-symbols-outlined text-xl" data-icon="done_all">done_all</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-secondary">รับอาหารแล้ว</span>
+                            <span class="text-[10px] text-secondary mt-1">--:--</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Order Content Details -->
+                <div class="px-md pb-md grid grid-cols-1 md:grid-cols-2 gap-lg border-t border-surface-container pt-md">
+                    <div class="space-y-sm">
+                        <h4 class="font-label-md text-label-md font-bold uppercase text-secondary">รายการอาหาร (2
+                            รายการ)</h4>
+                            <div class="flex justify-between font-body-sm text-body-sm">
+                                <span class="">ข้าวมันไก่ผสม (ทอด+ต้ม) x 1</span>
+                                <span class="font-bold">฿ 55.00</span>
+                            </div>
+                            <div class="flex justify-between font-body-sm text-body-sm">
+                                <span class="">น้ำดื่มสยามโตโยต้า (600ml) x 1</span>
+                                <span class="font-bold">฿ 10.00</span>
+                            </div>
+                            <div class="flex justify-between font-body-sm text-body-sm">
+                                <span class="">ไข่ต้มยางมะตูม x 2</span>
+                                <span class="font-bold">฿ 20.00</span>
+                            </div>
+                        </div>
+                        <div class="space-y-sm flex flex-col">
+                            <h4 class="font-label-md text-label-md font-bold uppercase text-secondary">จุดรับอาหาร</h4>
+                            <div class="flex items-center gap-xs font-body-sm text-body-sm">
+                                <span class="material-symbols-outlined text-primary"
+                                      data-icon="location_on">location_on</span>
+                                <span class="">เคาน์เตอร์ 4 (ข้าวแกง/ข้าวมันไก่)</span>
+                            </div>
+                            <div class="mt-auto flex gap-sm">
+                                <button
+                                class="flex-1 py-2 bg-surface-container-low text-secondary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-all">ยกเลิกคำสั่งซื้อ</button>
+                                <button
+                                class="flex-1 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:brightness-110 transition-all shadow-md">ดูตั๋วรับอาหาร</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Past Order History -->
+            <section>
+                <h2 class="font-headline-md text-headline-md mb-md flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+                    ประวัติการสั่งซื้อ
+                </h2>
+                <!-- Card Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                    <!-- Order Card 1 (Success) -->
+                    <div
+                        class="bg-surface-container-lowest border border-surface-container rounded-xl shadow-sm hover:shadow-md transition-all p-md group">
+                        <div class="flex justify-between items-start mb-sm">
+                            <div class="bg-surface-container-low p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary"
+                                      data-icon="restaurant">restaurant</span>
+                            </div>
+                            <span
+                            class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-bold uppercase">เสร็จสิ้น</span>
+                        </div>
+                        <h3 class="font-label-md text-label-md font-bold text-on-background mb-1">#STM-98122</h3>
+                        <p class="font-body-sm text-body-sm text-secondary mb-md">22 พ.ย. 2566 • โรงอาหาร 1</p>
+                        <div class="flex justify-between items-center border-t border-surface-container pt-md">
+                            <div>
+                                <p class="font-label-md text-label-md text-secondary">3 รายการ</p>
+                                <p class="font-headline-md text-headline-md">฿ 120.00</p>
+                            </div>
+                            <button
+                            class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:brightness-110 active:scale-95 transition-all">สั่งซ้ำ</button>
+                        </div>
+                    </div>
+                    <!-- Order Card 2 (Cancelled) -->
+                    <div
+                        class="bg-surface-container-lowest border border-surface-container rounded-xl shadow-sm hover:shadow-md transition-all p-md group">
+                        <div class="flex justify-between items-start mb-sm">
+                            <div class="bg-surface-container-low p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary" data-icon="coffee">coffee</span>
+                            </div>
+                            <span
+                            class="bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold uppercase">ยกเลิก</span>
+                        </div>
+                        <h3 class="font-label-md text-label-md font-bold text-on-background mb-1">#STM-97881</h3>
+                        <p class="font-body-sm text-body-sm text-secondary mb-md">20 พ.ย. 2566 • โรงอาหาร 2</p>
+                        <div class="flex justify-between items-center border-t border-surface-container pt-md opacity-60">
+                            <div>
+                                <p class="font-label-md text-label-md text-secondary">1 รายการ</p>
+                                <p class="font-headline-md text-headline-md">฿ 45.00</p>
+                            </div>
+                            <button
+                            class="px-4 py-2 bg-surface-container-low text-secondary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-all">รายละเอียด</button>
+                        </div>
+                    </div>
+                    <!-- Order Card 3 (Success) -->
+                    <div
+                        class="bg-surface-container-lowest border border-surface-container rounded-xl shadow-sm hover:shadow-md transition-all p-md group">
+                        <div class="flex justify-between items-start mb-sm">
+                            <div class="bg-surface-container-low p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-secondary"
+                                      data-icon="lunch_dining">lunch_dining</span>
+                            </div>
+                            <span
+                            class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-bold uppercase">เสร็จสิ้น</span>
+                        </div>
+                        <h3 class="font-label-md text-label-md font-bold text-on-background mb-1">#STM-97500</h3>
+                        <p class="font-body-sm text-body-sm text-secondary mb-md">19 พ.ย. 2566 • โรงอาหาร 1</p>
+                        <div class="flex justify-between items-center border-t border-surface-container pt-md">
+                            <div>
+                                <p class="font-label-md text-label-md text-secondary">2 รายการ</p>
+                                <p class="font-headline-md text-headline-md">฿ 75.00</p>
+                            </div>
+                            <button
+                            class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:brightness-110 active:scale-95 transition-all">สั่งซ้ำ</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pagination/View more -->
+                <div class="mt-lg text-center">
+                    <button
+                        class="px-md py-sm bg-surface-container-low text-secondary rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-all border border-outline-variant">
+                        ดูประวัติการสั่งซื้อทั้งหมด
+                    </button>
+                </div>
+            </section>
+        </main>
+        <!-- Visual Polish: Background Articulation -->
+
+        <!-- Footer -->
+
+        <script>
+            // Micro-interaction for filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+            filterButtons.forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-high', 'text-secondary');
+            });
+            btn.classList.add('bg-primary', 'text-on-primary');
+            btn.classList.remove('bg-surface-container-high', 'text-secondary');
+            });
+            });
+
+            // Current Date simulation
+            document.querySelector('input[value="วันที่ปัจจุบัน"]').value = new Date().toLocaleDateString('th-TH', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+            });
+        </script>
+
+
+    </body>
+</html>
